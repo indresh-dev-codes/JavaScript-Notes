@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Loader</title>
+    <style>
+        .card {
+            border: 1px solid #000;
+            margin: 10px;
+            padding: 10px;
+        }
+
+        .highlight {
+            background-color: yellow;
+            font-weight: bold;
+        }
+
+        /* Loader */
+        .loader {
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #333;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+  </head>
+  <body>
+    <!-- <h1>My First Web Page</h1>
+    <p>My First Paragraph</p>
+    <p id="demo"></p> -->
+
+    <!-- <h1>JavaScript Loops</h1>
+    <h2>The for Loop</h2>
+
+    <p id="demo"></p> -->
+
+    <!-- <h1>JavaScript Strings</h1>
+
+    <p id="demo"></p>
+
+    <script>
+      let text = "John Doe"; // String written inside quotes
+      document.getElementById("demo").innerHTML = text;
+    </script> -->
+
+    <!-- <h1>JavaScript Strings</h1>
+    <p>
+      Strings are written inside quotes. You can use single or double quotes:
+    </p>
+
+    <p id="demo"></p>
+
+    <script>
+      let carName1 = "Volvo XC60"; // Double quotes
+      let carName2 = 'Volvo XC60'; // Single quotes
+
+      document.getElementById("demo").innerHTML = carName1 + " <br>" + carName2;
+    </script> -->
+
+    <!-- <h1>JavaScript Strings</h1>
+    <p>
+      You can use quotes inside a string, as long as they don't match the quotes
+      surrounding the string.
+    </p>
+
+    <p id="demo"></p>
+
+    <script>
+      let answer1 = "It's alright";
+      let answer2 = "He is called 'Johnny'";
+      let answer3 = 'He is called "Johnny"';
+
+      document.getElementById("demo").innerHTML =
+        answer1 + "<br>" + answer2 + "<br>" + answer3;
+    </script> -->
+
+    <!-- <h1>JavaScript Template Strings</h1>
+    <p>
+      With back-ticks, you can use both single and double quotes inside a
+      string:
+    </p>
+
+    <p id="demo"></p>
+
+    <script>
+      let text = `He's often called "Johnny"`;
+      document.getElementById("demo").innerHTML = text;
+    </script> -->
+
+    <!-- <h1>JavaScript Strings</h1>
+    <h2>The length Property</h2>
+
+    <p>The length of the string is:</p>
+    <p id="demo"></p>
+
+    <script>
+      let text = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      document.getElementById("demo").innerHTML = text.length;
+    </script> -->
+
+    <!-- <h1>JavaScript Strings</h1>
+    <p>The escape sequence \" inserts a double quote in a string.</p>
+    <p id="demo"></p>
+    <script>
+      let text = 'We are the so-called \"Vikings\" from the north.';
+      document.getElementById("demo").innerHTML = text;
+    </script> -->
+
+    <!-- <h1>JavaScript Strings</h1>
+
+    <p>The escape sequence \' inserts a single quote in a string.</p>
+
+    <p id="demo"></p>
+
+    <script>
+      let text = "It's alright.";
+      document.getElementById("demo").innerHTML = text;
+    </script> -->
+
+    <!-- <h1>JavaScript Strings</h1>
+
+    <p>The escape sequence \\ inserts a backslash in a string.</p>
+
+    <p id="demo"></p>
+
+    <script>
+      let text = "The character \\ is called backslash.";
+      document.getElementById("demo").innerHTML = text;
+    </script> -->
+
+    <!-- \b Backspace 
+    \f Form Feed 
+    \n New Line 
+    \r Carriage Return 
+    \t HorizontalTabulator 
+    \v Vertical Tabulator -->
+
+    <!-- <h1>JavaScript Strings</h1>
+
+<p id="demo"></p>
+
+<script>
+// x is a string
+let x = "John";
+
+// y is an object
+let y = new String("John");
+
+document.getElementById("demo").innerHTML =
+typeof x + "<br>" + typeof y;
+</script> -->
+
+    <!-- <h2>Never Create Strings as Objects</h2>
+    <p>Strings and objects cannot be safely compared.</p>
+
+    <p id="demo"></p>
+
+    <script>
+      let x = "John"; // x is a string
+      let y = new String("John"); // y is an object
+      document.getElementById("demo").innerHTML = x === y;
+    </script> -->
+
+    <!-- <h2>Never Create Strings as Objects</h2>
+    <p>Strings and objects cannot be safely compared.</p>
+
+    <p id="demo"></p>
+
+    <script>
+      let x = "John"; // x is a string
+      let y = new String("John"); // y is an object
+      document.getElementById("demo").innerHTML = x == y;
+    </script> -->
+
+    <!-- <h2>Never Create Strings as Objects</h2>
+    <p>JavaScript objects cannot be compared.</p>
+
+    <p id="demo"></p>
+
+    <script>
+      let x = new String("John"); // x is an object
+      let y = new String("John"); // y is an object
+      document.getElementById("demo").innerHTML = x == y;
+    </script> -->
+
+    <!-- Comparing two JavaScript objects always returns false. -->
+
+    <!-- Interpolation  -->
+    <!-- Template Strings allow variables in strings. 
+    Template strings provide an easy way to interpolate variables in strings. 
+    Syntax ${...} -->
+
+    <!-- <h1>JavaScript Template Strings</h1>
+    <h2>Variables in Strings</h2>
+
+    <p id="demo"></p>
+
+    <script>
+      let firstName = "John";
+      let lastName = "Doe";
+
+      let text = `Welcome ${firstName}, ${lastName}!`;
+
+      document.getElementById("demo").innerHTML = text;
+    </script> -->
+
+    <!-- <h1>JavaScript Template Strings</h1>
+    <h2>Expressions in Strings</h2>
+
+    <p id="demo"></p>
+
+    <script>
+      let price = 10;
+      let VAT = 0.25;
+      let total = `Total: ${(price * (1 + VAT)).toFixed(2)}`;
+
+      document.getElementById("demo").innerHTML = total;
+    </script> -->
+
+    <!-- <h1>JavaScript Template Strings</h1>
+
+    <p id="demo"></p>
+
+    <script>
+      let header = "Template Strings";
+      let tags = ["template strings", "javascript", "es6"];
+
+      let html = `<h2>${header}</h2><ul>`;
+
+      for (const x of tags) {
+        html += `<li>${x}</li>`;
+      }
+
+      html += `</ul>`;
+      document.getElementById("demo").innerHTML = html;
+    </script> -->
+
+    <!-- JavaScript String Methods -->
+    <!-- JavaScript String Length 
+    The length property returns the length of a string: -->
+
+    <!-- <h1>JavaScript Strings</h1>
+    <h2>The length Property</h2>
+
+    <p>The length of the string is:</p>
+    <p id="demo"></p>
+
+    <script>
+      let text = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      document.getElementById("demo").innerHTML = text.length; -->
+
+    <!-- Extracting String Characters
+There are 4 methods for extracting string characters:
+
+The at(position) Method
+The charAt(position) Method
+The charCodeAt(position) Method
+Using property access [] like in arrays
+JavaScript String charAt()
+
+The charAt() method returns the character at a specified index (position) in a string: -->
+
+    <!-- <h1>JavaScript String</h1>
+<h2>The charAt() Method</h2>
+
+<p>The charAt() method returns the character at a given position in a string:</p>
+
+<p id="demo"></p>
+
+<script>
+var text = "HELLO WORLD";
+document.getElementById("demo").innerHTML = text.charAt(0);
+</script> -->
+
+    <!-- JavaScript String charCodeAt()
+The charCodeAt() method returns the code of the character at a specified index in a string:
+The method returns a UTF-16 code (an integer between 0 and 65535). -->
+
+    <!-- <h1>JavaScript String</h1>
+<h2>The charCodeAt() Method</h2>
+<p>The charCodeAt() method returns the unicode of the character at a given position in a string:</p>
+<p id="demo"></p>
+    <script>
+      let txt = "Hello world";
+      document.getElementById("demo").innerHTML = txt.charCodeAt(0);
+    </script> -->
+
+    <!-- <h1>JavaScript Strings</h1>
+    <h2>The codePointAt() Method</h2>
+    <p>
+      codePointAt() returns the code point at a specified position in a string.
+    </p>
+    <p>Get the code point at the first character:</p>
+    <p id="demo"></p>
+    <script>
+      let text = "HELLO WORLD";
+      let code = text.codePointAt(0);
+      document.getElementById("demo").innerHTML = code;
+    </script> -->
+
+    <!-- <h1>JavaScript Strings</h1>
+    <h2>The at() Method</h2>
+
+    <p>The at() method returns an indexed element from a string:</p>
+
+    <p id="demo"></p>
+
+    <script>
+      const name = "W3Schools";
+      let letter = name.at(2);
+
+      document.getElementById("demo").innerHTML = letter;
+    </script> -->
+
+    <!-- <h1>JavaScript Strings</h1>
+    <h2>Bracket Notation</h2>
+    <p>The bracked notation [] returns an indexed element from a string:</p>
+    <p id="demo"></p>
+    <script>
+      const name = "W3Schools";
+      let letter = name[2];
+      document.getElementById("demo").innerHTML = letter;
+    </script> -->
+
+    <!-- JavaScript String concat() 
+    concat() joins two or more strings: -->
+
+    <!-- <h1>JavaScript String</h1>
+    <h2>The concat() Method</h2>
+
+    <p>The concat() method joins two or more strings:</p>
+
+    <p id="demo"></p>
+    <script>
+      let text1 = "Hello";
+      let text2 = "world";
+      let text3 = text1.concat(" " + text2);
+      document.getElementById("demo").innerHTML = text3;
+    </script> -->
+
+    <!-- Extracting String Parts
+There are 3 methods for extracting a part of a string:
+slice(start, end)
+substring(start, end)
+substr(start, length) -->
+
+    <!-- JavaScript String slice() -->
+    <!-- slice() extracts a part of a string and returns the extracted part in a new string.
+The method takes 2 parameters: start position, and end position (end not included).
+Example
+Slice out a portion of a string from position 7 to position 13: -->
+
+    <!-- <h1>JavaScript Strings</h1>
+<h2>The slice() Method</h2>
+
+<p>The sliced (extracted) part of the string is:</p>
+<p id="demo"></p>
+
+<script>
+let text = "Apple, Banana, Kiwi";
+let part = text.slice(7,13);
+document.getElementById("demo").innerHTML = part; 
+</script> -->
+
+    <!-- <h1>JavaScript Strings</h1>
+<h2>The slice() Method</h2>
+<p>Extract a part of a string from position 7:</p>
+<p id="demo"></p>
+<script>
+let text = "Apple, Banana, Kiwi";
+let part = text.slice(7)
+document.getElementById("demo").innerHTML = part;
+</script> -->
+
+    <!-- If a parameter is negative, the position is counted from the end of the string: -->
+    <!-- <h1>JavaScript Strings</h1>
+<h2>The slice() Method</h2>
+<p>Extract a part of a string counting from the end:</p>
+<p id="demo"></p>
+<script>
+let text = "Apple, Banana, Kiwi";
+let part = text.slice(-12);
+document.getElementById("demo").innerHTML = part;
+</script> -->
+
+    <!-- This example slices out a portion of a string from position -12 to position -6: -->
+
+    <!-- <h1>JavaScript Strings</h1>
+<h2>The slice() Method</h2>
+<p>Extract a part of a string and return the extracted parts in a new string:</p>
+<p id="demo"></p>
+<script>
+let text = "Apple, Banana, Kiwi";
+let part = text.slice(-12,-6)
+document.getElementById("demo").innerHTML = part;
+</script> -->
+
+    <!-- JavaScript String substring()
+substring() is similar to slice().
+The difference is that start and end values less than 0 are treated as 0 in substring(). -->
+    <!-- <h1>JavaScript String Methods</h1>
+    <p>
+      The substring() method extract a part of a string and returns the
+      extracted parts in a new string:
+    </p>
+    <p id="demo"></p>
+    <script>
+      let str = "Apple, Banana, Kiwi";
+      document.getElementById("demo").innerHTML = str.substring(7, 13);
+    </script> -->
+
+    <!-- If you omit the second parameter, substring() will slice out the rest of the string. -->
+
+    <!-- JavaScript String substr()
+substr() is similar to slice().
+The difference is that the second parameter specifies the length of the extracted part. -->
+
+    <!-- Warning
+The substr() method is removed (deprecated) in the latest JavaScript standard.
+Use substring() or slice() instead of substr(). -->
+
+    <!-- <h1>JavaScript String Methods</h1>
+<p>The substr() method extract a part of a string
+and returns the extracted parts in a new string:</p>
+<p id="demo"></p>
+<script>
+let str = "Apple, Banana, Kiwi";
+document.getElementById("demo").innerHTML = str.substr(7,6);
+</script> -->
+
+    <!-- If you omit the second parameter, substr() will slice out the rest of the string.
+If the first parameter is negative, the position counts from the end of the string. -->
+
+    <!-- Converting to Upper and Lower Case
+A string is converted to upper case with toUpperCase():
+A string is converted to lower case with toLowerCase(): -->
+
+    <!-- <h1>JavaScript String Methods</h1>
+    <p>Convert string to upper case:</p>
+    <button onclick="myUpper()">Upper Case</button>
+    <button onclick="myLower()">Lower Case</button>
+    <p id="demo">Hello World!</p>
+    <script>
+      function myUpper() {
+        let text = document.getElementById("demo").innerHTML;
+        document.getElementById("demo").innerHTML = text.toUpperCase();
+      }
+      function myLower() {
+        let text = document.getElementById("demo").innerHTML;
+        document.getElementById("demo").innerHTML = text.toLowerCase();
+      }
+    </script> -->
+
+    <!-- JavaScript String isWellFormed() -->
+    <!-- The isWellFormed() method returns true if a string is well formed.
+Otherwise it returns false.
+A string is not well formed if it contains lone surrogates. -->
+
+    <!-- <h1>JavaScript Strings</h1>
+    <h2>The isWellFormed() Method</h2>
+    <p>isWellFormed() returns true if a string is well formed.</p>
+    <p id="demo"></p>
+    <script>
+      let text = "Hello world \uD800";
+      let result = text.isWellFormed();
+      document.getElementById("demo").innerHTML = result;
+    </script> -->
+
+    <!-- <h1>JavaScript Strings</h1>
+    <h2>The isWellFormed() Method</h2>
+    <p>isWellFormed() returns true if a string is well formed.</p>
+    <p id="demo"></p>
+    <script>
+      let text = "Hello world!";
+      let result = text.isWellFormed();
+      document.getElementById("demo").innerHTML = result;
+    </script> -->
+
+    <!-- JavaScript String toWellFormed() -->
+
+    <!-- The String method toWellFormed() returns a new string where all "lone surrogates" 
+are replaced with the Unicode replacement character (U+FFFD). -->
+
+    <!-- <h1>JavaScript Strings</h1>
+    <h2>The toWellFormed() Method</h2>
+    <p>
+      toWellFormed() returns a new string where all "lone surrogates" are
+      replaced with the Unicode replacement character U+FFFD.
+    </p>
+    <p id="demo"></p>
+    <script>
+      let text = "Hello world \uD800";
+      let result = text.toWellFormed();
+      document.getElementById("demo").innerHTML = result;
+    </script> -->
+
+    <!-- JavaScript String trim() -->
+    <!-- The trim() method removes whitespace from both sides of a string: -->
+
+    <!-- <h1>JavaScript Strings</h1>
+    <h2>The trim() Method</h2>
+    <p id="demo"></p>
+    <script>
+      let text1 = "     Hello World!     ";
+      let text2 = text1.trim();
+      document.getElementById("demo").innerHTML =
+        "Length text1 = " + text1.length + "<br>Length text2 = " + text2.length;
+    </script> -->
+
+    <!-- JavaScript String trimStart() -->
+    <!-- ECMAScript 2019 added the String method trimStart() to JavaScript.
+The trimStart() method works like trim(), but removes whitespace only from the start of a string. -->
+
+    <!-- <h1>JavaScript Strings</h1>
+    <h2>The trimStart() Method</h2>
+    <p id="demo"></p>
+    <script>
+      let text1 = "     Hello World!     ";
+      let text2 = text1.trimStart();
+      document.getElementById("demo").innerHTML =
+        "Length text1 = " + text1.length + "<br>Length text2 = " + text2.length;
+    </script> -->
+
+    <!-- JavaScript String trimEnd()
+ECMAScript 2019 added the string method trimEnd() to JavaScript.
+The trimEnd() method works like trim(), but removes whitespace only from the end of a string. -->
+
+    <!-- <h1>JavaScript Strings</h1>
+    <h2>The trimEnd() Method</h2>
+    <p id="demo"></p>
+    <script>
+      let text1 = "     Hello World!     ";
+      let text2 = text1.trimEnd();
+      document.getElementById("demo").innerHTML =
+        "Length text1 = " + text1.length + "<br>Length text2 = " + text2.length;
+    </script> -->
+
+    <!-- JavaScript String padStart() -->
+    <!-- The padStart() method pads a string from the start.
+It pads a string with another string (multiple times) until it reaches a given length. -->
+
+    <!-- <h1>JavaScript Strings</h1>
+    <h2>The padStart() Method</h2>
+    <p>The padStart() method pads a string from the start.</p>
+    <p>
+      It pads the string with another string (multiple times) until it reaches a
+      given length.
+    </p>
+    <p id="demo"></p>
+    <script>
+      let text = "5";
+      text = text.padStart(4, "0");
+      document.getElementById("demo").innerHTML = text;
+    </script> -->
+
+    <!-- Note
+The padStart() method is a string method.
+To pad a number, convert the number to a string first.
+See the example below. -->
+
+    <!-- <h1>JavaScript Strings</h1>
+    <h2>The padStart() Method</h2>
+    <p>The padStart() method pads a string from the start.</p>
+    <p>
+      It pads the string with another string (multiple times) until it reaches a
+      given length.
+    </p>
+    <p id="demo"></p>
+    <script>
+      let numb = 5;
+      let text = numb.toString();
+      document.getElementById("demo").innerHTML = text.padStart(4, 0);
+    </script> -->
+
+    <!-- JavaScript String padEnd() -->
+    <!-- The padEnd() method pads a string from the end.
+It pads a string with another string (multiple times) until it reaches a given length. -->
+
+    <!-- <h1>JavaScript Strings</h1>
+    <h2>The padEnd() Method</h2>
+    <p>The padEnd() method pads a string from the end.</p>
+    <p>
+      It pads the string with another string (multiple times) until it reaches a
+      given length.
+    </p>
+    <p id="demo"></p>
+    <script>
+      let text = "5";
+      text = text.padEnd(4, "0");
+      document.getElementById("demo").innerHTML = text;
+    </script> -->
+
+    <!-- Note
+The padEnd() method is a string method.
+To pad a number, convert the number to a string first.
+See the example below. -->
+
+    <!-- <h1>JavaScript Strings</h1>
+    <h2>The padEnd() Method</h2>
+    <p>The padEnd() method pads a string from the end.</p>
+    <p>
+      It pads the string with another string (multiple times) until it reaches a
+      given length.
+    </p>
+    <p id="demo"></p>
+    <script>
+      let numb = 5;
+      let text = numb.toString();
+      document.getElementById("demo").innerHTML = text.padEnd(4, 0);
+    </script> -->
+
+    <!-- JavaScript String repeat() -->
+    <!-- The repeat() method returns a string with a number of copies of a string.
+The repeat() method returns a new string.
+The repeat() method does not change the original string. -->
+
+    <!-- <h1>JavaScript Strings</h1>
+    <h2>The repeat() Method</h2>
+    <p>repeat() returns a new string with a number of copies of a string:</p>
+    <p id="demo"></p>
+    <script>
+      let text = "Hello world!";
+      let result = text.repeat(2);
+      document.getElementById("demo").innerHTML = result;
+    </script> -->
+
+    <!-- Replacing String Content
+The replace() method replaces a specified value with another value in a string: -->
+
+    <!-- <h1>JavaScript String Methods</h1>
+    <p>Replace "Microsoft" with "W3Schools" in the paragraph below:</p>
+    <button onclick="myFunction()">Try it</button>
+    <p id="demo">Please visit Microsoft!</p>
+    <script>
+      function myFunction() {
+        let text = document.getElementById("demo").innerHTML;
+        document.getElementById("demo").innerHTML = text.replace(
+          "Microsoft",
+          "W3Schools",
+        );
+      }
+    </script> -->
+
+    <!-- Note -->
+    <!-- The replace() method does not change the string it is called on.
+The replace() method returns a new string.
+The replace() method replaces only the first match
+If you want to replace all matches, use a regular expression with the /g flag set. See examples below.
+By default, the replace() method replaces only the first match: -->
+
+    <!-- <h1>JavaScript String Methods</h1>
+    <p>Replace "Microsoft" with "W3Schools" in the paragraph below:</p>
+    <button onclick="myFunction()">Try it</button>
+    <p id="demo">Please visit Microsoft and Microsoft!</p>
+    <script>
+      function myFunction() {
+        let text = document.getElementById("demo").innerHTML;
+        document.getElementById("demo").innerHTML = text.replace(
+          "Microsoft",
+          "W3Schools",
+        );
+      }
+    </script> -->
+
+    <!-- <h1>JavaScript String Methods</h1>
+    <p>Try to replace "Microsoft" with "W3Schools" in the paragraph below:</p>
+    <button onclick="myFunction()">Try it</button>
+    <p id="demo">Please visit Microsoft!</p>
+    <script>
+      function myFunction() {
+        let text = document.getElementById("demo").innerHTML;
+        document.getElementById("demo").innerHTML = text.replace(
+          "MICROSOFT",
+          "W3Schools",
+        );
+      }
+    </script>
+    <p>
+      The replace() method is case sensitive. MICROSOFT (with upper-case) will
+      not be replaced.
+    </p> -->
+
+    <!-- To replace case insensitive, use a regular expression with an /i flag (insensitive): -->
+
+    <!-- <h1>JavaScript String Methods</h1>
+    <p>Replace "Microsoft" with "W3Schools" in the paragraph below:</p>
+    <button onclick="myFunction()">Try it</button>
+    <p id="demo">Please visit Microsoft!</p>
+    <script>
+      function myFunction() {
+        let text = document.getElementById("demo").innerHTML;
+        document.getElementById("demo").innerHTML = text.replace(
+          /MICROSOFT/i,
+          "W3Schools",
+        );
+      }
+    </script> -->
+
+    <!-- To replace all matches, use a regular expression with a /g flag (global match): -->
+
+    <!-- <h1>JavaScript String Methods</h1>
+    <p>
+      Replace all occurrences of "Microsoft" with "W3Schools" in the paragraph
+      below:
+    </p>
+    <button onclick="myFunction()">Try it</button>
+    <p id="demo">Please visit Microsoft and Microsoft!</p>
+    <script>
+      function myFunction() {
+        let text = document.getElementById("demo").innerHTML;
+        document.getElementById("demo").innerHTML = text.replace(
+          /Microsoft/g,
+          "W3Schools",
+        );
+      }
+    </script> -->
+
+    <!-- JavaScript String ReplaceAll()
+In 2021, JavaScript introduced the string method replaceAll(): -->
+
+    <!-- <h1>JavaScript Strings</h1>
+    <h2>The replaceAll() Method</h2>
+    <p>ES2021 intoduced the string method replaceAll().</p>
+    <p id="demo"></p>
+    <script>
+      let text =
+        "I love cats. Cats are very easy to love. Cats are very popular.";
+      text = text.replaceAll("Cats", "Dogs");
+      text = text.replaceAll("cats", "dogs");
+      document.getElementById("demo").innerHTML = text;
+    </script> -->
+
+    <!-- JavaScript String split()
+A string can be converted to an array with the split() method: -->
+
+    <!-- <h1>JavaScript String Methods</h1>
+    <p>Display the first array element, after a string split:</p>
+    <p id="demo"></p>
+    <script>
+      let text = "a,b,c,d,e,f";
+      const myArray = text.split(",");
+      document.getElementById("demo").innerHTML = myArray[2];
+    </script> -->
+    <!-- 
+    <h1>JavaScript String Methods</h1>
+    <h2>The split().Method</h2>
+    <p id="demo"></p>
+    <script>
+      let text = "Hello";
+      const myArr = text.split("");
+      text = "";
+      for (let i = 0; i < myArr.length; i++) {
+        text += myArr[i] + "<br>";
+      }
+      document.getElementById("demo").innerHTML = text;
+    </script> -->
+    <!-- <p id="text">Hello World</p>
+    <button onclick="changeStyle()">Click</button>
+    <style>
+      .big
+      {
+        color: white;
+        background-color: green;
+        font-size: 25px;
+      }
+    </style>
+    <p id="msg">Welcome</p>
+    <button onclick="addClass()">Add Style</button>
+
+     Add List Item Dynamically 
+
+    <ul id="list"></ul>
+    <button onclick="addItem()">Add Item</button><br><br>
+
+    <button onclick="createCard()">Create Card</button>
+    <div id="container"></div><br><br>
+
+    <button onclick="changeColor()">Toggle Color</button>
+    <p id="txt">Hello World</p>
+    <style>
+      .red
+      {
+        color: red;
+      }
+    </style>
+<button onclick="showHide()">Show / Hide</button>
+<div id="box">Content</div>
+<style>
+  .hide
+  {
+    display: none;
+  }
+</style>
+
+
+
+
+
+<p id="text">Hello World</p>
+     Task 1 — Change Style (Easy)
+🎯 Goal: When button is clicked, 
+ change the paragraph color to blue and font size to 30px. 
+ <p id="para">Indresh</p>
+ <button onclick="addStyle()">Add Style</button>
+
+
+  🟢 Task 2 — Add New Element (Easy)
+🎯 Goal: When button is clicked, 
+add a new "<li>" inside the list. 
+
+  <ul id="lis">
+    <li style="list-style: none;">Item 1</li>
+  </ul>
+  <button onclick="addItem()">Add Item</button><br><br>
+ 🟡 Task 3 — Toggle Class (Medium)
+🎯 Goal: Button click should toggle dark mode. 
+<style>
+  .dark
+  {
+    background-color: black;
+    color: white;
+  }
+</style>
+<div id="hello">Hello World</div><br>
+<button onclick="changeMode()">Toggle Mode</button><br><br>
+
+ 🟡 Task 4 — Create Card Dynamically (Medium ⭐)
+🎯 Goal: Each click creates a new card. 
+<button onclick="addCard()">Create Card</button>
+<div id="cont"></div><br><br>
+ 🔴 Task 5 — Image Creator (Advanced 🔥)
+🎯 Goal: When button clicked, create an image dynamically. 
+<button onclick="changeImage()">Add Image</button><br><br>
+<div id="imgBox"></div><br><br><br>
+ 🔴 Task 6 — Input → List (Real DOM Power 🚀)
+🎯 Goal: Whatever user types should be added to list. 
+<input type="text" id="Input" placeholder="Enter task"><br>
+<button onclick="addTask()">Add Task</button><br><br>
+<ul id="taskList"></ul> 
+ <button onclick="del()">Delete</button> -->
+    <!-- Event Listerner -->
+    <!-- <button id="start">Start</button>
+<button id="stop">Stop</button>
+<button id="reset">Reset</button>
+<h1 id="num">0</h1> -->
+
+    <!-- 🚀 Mini Project: Digital Stopwatch -->
+
+    <!-- <h1 id="time">00 : 00 : 00</h1>
+<button id="start">Start</button>
+<button id="stop">Stop</button>
+<button id="reset">Reset</button>
+<script src="script.js"></script> -->
+
+    <!-- 🔥 Mini Project: Live Digital Clock -->
+
+    <!-- <h1 id="clock">00 : 00 : 00</h1>
+    <script src="script.js"></script> -->
+
+    <!-- 🚀 Mini Project: Countdown Timer -->
+
+    <!-- <h2>Countdown Timer</h2>
+
+    <input type="number" id="secondsInput" placeholder="Enter seconds" />
+    <button id="startBtn">Start</button>
+    <button id="stopBtn">Stop</button>
+    <button id="resetBtn">Reset</button>
+
+    <h1 id="display">00</h1> -->
+
+    <!-- <h1>Reaction Speed Game</h1>
+      <button id="startBtn">Start</button>
+      <div id="box" style="
+          width:200px;
+          height:200px;
+          background:red;
+          margin-top:20px;
+      "></div>
+    
+      <p id="result"></p> -->
+
+    <!-- <style>
+      #box {
+        width: 100px;
+        height: 100px;
+        background: red;
+        display: none;
+        margin-top: 20px;
+        cursor: pointer;
+      }
+    </style>
+
+    <button id="startBtn">Start Game</button>
+    <div id="box"></div>
+
+    <h2 id="result"></h2>
+    <h3 id="best_score"></h3> -->
+
+    <!-- <h2>Hello StackBlitz!</h2>
+
+    <p id="text">Start editing to see some magic happen</p>
+
+    <input type="text" id="search" placeholder="Type word..." />
+
+    <script>
+      const paragraph = document.getElementById("text");
+      console.log(paragraph);
+      const input = document.getElementById("search");
+      console.log(input);
+
+      const originalText = paragraph.textContent;
+      console.log(originalText);
+
+      input.addEventListener("input", function () {
+        const word = input.value.toLowerCase();
+        console.log(word);
+
+        let words = originalText.split(" ");
+        console.log(words)
+
+        let result = words.map(function (w) {
+          if (w.toLowerCase() === word) {
+            return "<span style='background:yellow'>" + w + "</span>";
+          }
+
+          return w;
+        });
+
+        paragraph.innerHTML = result.join(" ");
+      });
+    </script>
+
+    <button id="btn">click</button> -->
+
+    <!-- <input type="submit" value="Get Data" id="special" class="button">
+    <div id="data"></div> -->
+
+    <!-- <input type="submit" value="Get Data" id="special" class="button">
+    <div id="data"></div> -->
+
+    <!-- <button id="btn">Load Users</button>
+    <ul id="list"></ul> -->
+    <!-- <div id="data"></div> -->
+
+    <!-- <input type="text" id="search" placeholder="Search user..." />
+    <ul id="results"></ul>
+
+    <button id="loadBtn">Load Posts</button>
+    <ul id="postList"></ul>
+
+    <button id="prevBtn">Prev</button>
+    <button id="nextBtn">Next</button>
+
+    <ul id="list"></ul>
+
+    <ul id="data"></ul> -->
+
+    <!-- <h2>User Loader</h2>
+
+    <button id="loadBtn">Load Users</button>
+    <button id="clearBtn">Clear Users</button>
+
+    <br /><br />
+
+    <input type="text" id="search" placeholder="Search user..." />
+
+    <div id="output"></div> -->
+    <script src="script.js"></script>
+  </body>
+</html>
